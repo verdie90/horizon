@@ -37,7 +37,7 @@ export default function ForgotPasswordPage() {
           <CheckCircle className="w-8 h-8 text-green-600 dark:text-green-400" />
         </div>
         <h1 className="text-2xl font-bold text-foreground">Email Terkirim!</h1>
-        <p className="text-sm text-(--muted-foreground) mt-2 max-w-sm mx-auto">
+        <p className="text-sm text-muted-foreground mt-2 max-w-sm mx-auto">
           Link reset kata sandi telah dikirim. Silakan cek kotak masuk atau folder spam.
         </p>
         <Link href="/login">
@@ -54,7 +54,7 @@ export default function ForgotPasswordPage() {
     <div>
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-foreground">Lupa Kata Sandi?</h1>
-        <p className="text-sm text-(--muted-foreground) mt-1">
+        <p className="text-sm text-muted-foreground mt-1">
           Masukkan email Anda dan kami akan mengirim link reset.
         </p>
       </div>
@@ -73,7 +73,7 @@ export default function ForgotPasswordPage() {
         </Button>
       </form>
 
-      <Link href="/login" className="flex items-center justify-center gap-2 mt-6 text-sm text-(--muted-foreground) hover:text-foreground">
+      <Link href="/login" className="flex items-center justify-center gap-2 mt-6 text-sm text-muted-foreground hover:text-foreground">
         <ArrowLeft className="w-4 h-4" />
         Kembali ke Login
       </Link>

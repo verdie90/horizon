@@ -68,7 +68,7 @@ export default function RegisterPage() {
     <div>
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-foreground">{t.auth.register}</h1>
-        <p className="text-sm text-(--muted-foreground) mt-1">
+        <p className="text-sm text-muted-foreground mt-1">
           Buat akun baru dan mulai gratis
         </p>
       </div>
@@ -122,7 +122,7 @@ export default function RegisterPage() {
           <div className="w-full border-t border-border" />
         </div>
         <div className="relative flex justify-center text-xs">
-          <span className="bg-background px-2 text-(--muted-foreground)">atau</span>
+          <span className="bg-background px-2 text-muted-foreground">atau</span>
         </div>
       </div>
 
@@ -142,14 +142,14 @@ export default function RegisterPage() {
         Daftar dengan Google
       </Button>
 
-      <p className="text-center text-sm text-(--muted-foreground) mt-6">
+      <p className="text-center text-sm text-muted-foreground mt-6">
         {t.auth.hasAccount}{" "}
         <Link href="/login" className="text-primary font-medium hover:underline">
           {t.auth.login}
         </Link>
       </p>
 
-      <p className="text-center text-xs text-(--muted-foreground) mt-4">
+      <p className="text-center text-xs text-muted-foreground mt-4">
         Dengan mendaftar, Anda menyetujui{" "}
         <Link href="#" className="text-primary hover:underline">Syarat & Ketentuan</Link>{" "}
         dan{" "}

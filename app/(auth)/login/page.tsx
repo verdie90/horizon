@@ -65,7 +65,7 @@ function LoginForm() {
     <div>
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-foreground">{t.auth.login}</h1>
-        <p className="text-sm text-(--muted-foreground) mt-1">
+        <p className="text-sm text-muted-foreground mt-1">
           Masukkan kredensial Anda untuk mengakses akun
         </p>
       </div>
@@ -112,7 +112,7 @@ function LoginForm() {
           <div className="w-full border-t border-border" />
         </div>
         <div className="relative flex justify-center text-xs">
-          <span className="bg-background px-2 text-(--muted-foreground)">atau</span>
+          <span className="bg-background px-2 text-muted-foreground">atau</span>
         </div>
       </div>
 
@@ -132,7 +132,7 @@ function LoginForm() {
         {t.auth.loginWithGoogle}
       </Button>
 
-      <p className="text-center text-sm text-(--muted-foreground) mt-6">
+      <p className="text-center text-sm text-muted-foreground mt-6">
         {t.auth.noAccount}{" "}
         <Link href="/register" className="text-primary font-medium hover:underline">
           {t.auth.register}
@@ -144,7 +144,7 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<div className="animate-pulse h-96 rounded-xl bg-(--muted)" />}>
+    <Suspense fallback={<div className="animate-pulse h-96 rounded-xl bg-muted" />}>
       <LoginForm />
     </Suspense>
   );

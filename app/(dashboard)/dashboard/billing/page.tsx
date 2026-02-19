@@ -79,7 +79,7 @@ export default function BillingPage() {
     <div className="space-y-8">
       <div>
         <h1 className="text-xl font-bold text-foreground">Tagihan & Langganan</h1>
-        <p className="text-sm text-(--muted-foreground)">Kelola paket dan pembayaran Anda</p>
+        <p className="text-sm text-muted-foreground">Kelola paket dan pembayaran Anda</p>
       </div>
 
       {/* Current Plan */}
@@ -95,7 +95,7 @@ export default function BillingPage() {
           <div>
             <p className="text-lg font-bold text-foreground">{PLAN_LABELS[tenant?.plan || "free"]}</p>
             {tenant?.subscriptionExpiresAt && (
-              <p className="text-sm text-(--muted-foreground)">
+              <p className="text-sm text-muted-foreground">
                 Berakhir: {formatDate(tenant.subscriptionExpiresAt)}
               </p>
             )}
@@ -109,13 +109,13 @@ export default function BillingPage() {
         <div className="flex rounded-lg border border-border overflow-hidden">
           <button
             onClick={() => setBillingCycle("monthly")}
-            className={`px-4 py-1.5 text-sm font-medium transition-colors ${billingCycle === "monthly" ? "bg-primary text-white" : "bg-card text-(--muted-foreground)"}`}
+            className={`px-4 py-1.5 text-sm font-medium transition-colors ${billingCycle === "monthly" ? "bg-primary text-white" : "bg-card text-muted-foreground"}`}
           >
             Bulanan
           </button>
           <button
             onClick={() => setBillingCycle("annual")}
-            className={`px-4 py-1.5 text-sm font-medium transition-colors ${billingCycle === "annual" ? "bg-primary text-white" : "bg-card text-(--muted-foreground)"}`}
+            className={`px-4 py-1.5 text-sm font-medium transition-colors ${billingCycle === "annual" ? "bg-primary text-white" : "bg-card text-muted-foreground"}`}
           >
             Tahunan <span className="ml-1 text-xs bg-green-500 text-white px-1.5 rounded-full">-20%</span>
           </button>
@@ -137,7 +137,7 @@ export default function BillingPage() {
             >
               {isPro && <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full">Populer</div>}
               <div>
-                <div className={`w-9 h-9 rounded-lg flex items-center justify-center mb-2 ${isPro ? "bg-primary text-white" : "bg-(--muted) text-foreground"}`}>
+                <div className={`w-9 h-9 rounded-lg flex items-center justify-center mb-2 ${isPro ? "bg-primary text-white" : "bg-muted text-foreground"}`}>
                   {PLAN_ICONS[plan]}
                 </div>
                 <h3 className="font-bold text-foreground">{PLAN_LABELS[plan]}</h3>
@@ -145,7 +145,7 @@ export default function BillingPage() {
                   <span className="text-2xl font-bold text-foreground">
                     {price === 0 ? "Gratis" : formatCurrency(price)}
                   </span>
-                  {price > 0 && <span className="text-xs text-(--muted-foreground)">/{billingCycle === "monthly" ? "bln" : "thn"}</span>}
+                  {price > 0 && <span className="text-xs text-muted-foreground">/{billingCycle === "monthly" ? "bln" : "thn"}</span>}
                 </div>
               </div>
 
@@ -158,7 +158,7 @@ export default function BillingPage() {
                   features.analyticsEnabled ? "Analytics lanjutan" : null,
                   features.backupEnabled ? "Backup & Restore" : null,
                 ].filter(Boolean).map((f, i) => (
-                  <li key={i} className="flex items-center gap-2 text-xs text-(--muted-foreground)">
+                  <li key={i} className="flex items-center gap-2 text-xs text-muted-foreground">
                     <Check className="w-3.5 h-3.5 text-green-500 shrink-0" />
                     {f}
                   </li>
@@ -188,7 +188,7 @@ export default function BillingPage() {
               <thead>
                 <tr className="border-b border-border">
                   {["No. Faktur", "Tanggal", "Jumlah", "Status"].map(h => (
-                    <th key={h} className="text-left px-3 py-2 text-xs font-medium text-(--muted-foreground)">{h}</th>
+                    <th key={h} className="text-left px-3 py-2 text-xs font-medium text-muted-foreground">{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -196,7 +196,7 @@ export default function BillingPage() {
                 {invoices.map((inv) => (
                   <tr key={inv.id} className="border-b border-border hover:bg-(--accent)/50">
                     <td className="px-3 py-3 font-mono text-sm text-foreground">{inv.invoiceNumber}</td>
-                    <td className="px-3 py-3 text-(--muted-foreground)">{formatDate(inv.createdAt)}</td>
+                    <td className="px-3 py-3 text-muted-foreground">{formatDate(inv.createdAt)}</td>
                     <td className="px-3 py-3 font-semibold text-foreground">{formatCurrency(inv.amount, inv.currency)}</td>
                     <td className="px-3 py-3"><StatusBadge status={inv.status} /></td>
                   </tr>

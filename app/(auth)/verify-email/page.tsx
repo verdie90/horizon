@@ -42,7 +42,7 @@ export default function VerifyEmailPage() {
         <Mail className="w-8 h-8 text-primary" />
       </div>
       <h1 className="text-2xl font-bold text-foreground">Verifikasi Email Anda</h1>
-      <p className="text-sm text-(--muted-foreground) mt-2 max-w-sm mx-auto">
+      <p className="text-sm text-muted-foreground mt-2 max-w-sm mx-auto">
         Kami telah mengirim email verifikasi ke{" "}
         <span className="font-medium text-foreground">{user?.email}</span>.
         Silakan buka email dan klik link verifikasi.
@@ -67,7 +67,7 @@ export default function VerifyEmailPage() {
 
       <button
         onClick={logout}
-        className="mt-6 text-sm text-(--muted-foreground) hover:text-foreground hover:underline"
+        className="mt-6 text-sm text-muted-foreground hover:text-foreground hover:underline"
       >
         Gunakan akun lain
       </button>
