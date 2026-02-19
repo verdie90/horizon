@@ -1,0 +1,138 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ─── Helper Functions ──────────────────────────────────────────────────────
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isTenantMember(tenantId) {
+      return isAuthenticated() && getUserData().tenantId == tenantId;
+    }
+
+    function hasPermission(tenantId, permission) {
+      return isTenantMember(tenantId) && permission in getUserData().permissions;
+    }
+
+    function isTenantOwner(tenantId) {
+      return isAuthenticated() &&
+        get(/databases/$(database)/documents/tenants/$(tenantId)).data.ownerId == request.auth.uid;
+    }
+
+    function isOwnerOrHasPermission(tenantId, permission) {
+      return isTenantOwner(tenantId) || hasPermission(tenantId, permission);
+    }
+
+    function isValidTenantWrite(tenantId) {
+      return request.resource.data.tenantId == tenantId;
+    }
+
+    // ─── Tenants ───────────────────────────────────────────────────────────────
+    match /tenants/{tenantId} {
+      allow read: if isTenantMember(tenantId);
+      allow create: if isAuthenticated() && request.resource.data.ownerId == request.auth.uid;
+      allow update: if isTenantOwner(tenantId);
+      allow delete: if false; // Never allow tenant deletion from client
+    }
+
+    // ─── Users ─────────────────────────────────────────────────────────────────
+    match /users/{userId} {
+      allow read: if isAuthenticated() && (
+        request.auth.uid == userId ||
+        isTenantMember(resource.data.tenantId)
+      );
+      allow create: if isAuthenticated() && request.auth.uid == userId;
+      allow update: if isAuthenticated() && (
+        request.auth.uid == userId ||
+        isOwnerOrHasPermission(resource.data.tenantId, "settings:users")
+      );
+      allow delete: if isAuthenticated() &&
+        isOwnerOrHasPermission(resource.data.tenantId, "settings:users");
+    }
+
+    // ─── Roles ─────────────────────────────────────────────────────────────────
+    match /roles/{roleId} {
+      allow read: if isTenantMember(resource.data.tenantId);
+      allow create: if isOwnerOrHasPermission(request.resource.data.tenantId, "settings:roles")
+        && isValidTenantWrite(request.resource.data.tenantId);
+      allow update: if isOwnerOrHasPermission(resource.data.tenantId, "settings:roles")
+        && !resource.data.isSystem;
+      allow delete: if isOwnerOrHasPermission(resource.data.tenantId, "settings:roles")
+        && !resource.data.isSystem;
+    }
+
+    // ─── CRM Leads ─────────────────────────────────────────────────────────────
+    match /leads/{leadId} {
+      allow read: if hasPermission(resource.data.tenantId, "crm:leads:view");
+      allow create: if hasPermission(request.resource.data.tenantId, "crm:leads:create")
+        && isValidTenantWrite(request.resource.data.tenantId);
+      allow update: if hasPermission(resource.data.tenantId, "crm:leads:edit");
+      allow delete: if hasPermission(resource.data.tenantId, "crm:leads:delete");
+    }
+
+    // ─── CRM Contacts ──────────────────────────────────────────────────────────
+    match /contacts/{contactId} {
+      allow read: if hasPermission(resource.data.tenantId, "crm:contacts:view");
+      allow create: if hasPermission(request.resource.data.tenantId, "crm:contacts:create")
+        && isValidTenantWrite(request.resource.data.tenantId);
+      allow update: if hasPermission(resource.data.tenantId, "crm:contacts:edit");
+      allow delete: if hasPermission(resource.data.tenantId, "crm:contacts:delete");
+    }
+
+    // ─── CRM Deals ─────────────────────────────────────────────────────────────
+    match /deals/{dealId} {
+      allow read: if hasPermission(resource.data.tenantId, "crm:deals:view");
+      allow create: if hasPermission(request.resource.data.tenantId, "crm:deals:create")
+        && isValidTenantWrite(request.resource.data.tenantId);
+      allow update: if hasPermission(resource.data.tenantId, "crm:deals:edit");
+      allow delete: if hasPermission(resource.data.tenantId, "crm:deals:delete");
+    }
+
+    // ─── CRM Pipelines ─────────────────────────────────────────────────────────
+    match /pipelines/{pipelineId} {
+      allow read: if hasPermission(resource.data.tenantId, "crm:pipeline:view");
+      allow write: if hasPermission(resource.data.tenantId, "crm:pipeline:manage");
+    }
+
+    // ─── Subscriptions ─────────────────────────────────────────────────────────
+    match /subscriptions/{subscriptionId} {
+      allow read: if isTenantMember(resource.data.tenantId);
+      allow write: if false; // Only server-side (admin SDK) can write subscriptions
+    }
+
+    // ─── Invoices ──────────────────────────────────────────────────────────────
+    match /invoices/{invoiceId} {
+      allow read: if isTenantMember(resource.data.tenantId);
+      allow write: if false; // Only server-side
+    }
+
+    // ─── Notifications ─────────────────────────────────────────────────────────
+    match /notifications/{notificationId} {
+      allow read: if isAuthenticated() &&
+        resource.data.userId == request.auth.uid;
+      allow update: if isAuthenticated() &&
+        resource.data.userId == request.auth.uid &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(["isRead"]);
+      allow create, delete: if false; // Server-side only
+    }
+
+    // ─── Analytics Events ──────────────────────────────────────────────────────
+    match /analytics/{eventId} {
+      allow read: if hasPermission(resource.data.tenantId, "dashboard:view");
+      allow create: if isAuthenticated() &&
+        request.resource.data.userId == request.auth.uid &&
+        isTenantMember(request.resource.data.tenantId);
+      allow update, delete: if false;
+    }
+
+    // ─── Deny all other access ─────────────────────────────────────────────────
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
